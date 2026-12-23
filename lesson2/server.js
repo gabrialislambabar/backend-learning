@@ -9,7 +9,8 @@ const path = require("path");
 
 // Port the server listens on. Use the PORT env var if set, otherwise default to 3500.
 const PORT = process.env.PORT || 3500;
-
+const { logger } = require('./middleware/logger.js')
+app.use(logger)
 // Middleware: automatically parse incoming JSON request bodies into req.body.
 app.use(express.json());
 
