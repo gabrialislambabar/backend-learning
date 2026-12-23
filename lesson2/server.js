@@ -17,7 +17,7 @@ const cors = require('cors')
 const corsOptions = require('./config/corsOptions')
 const cookieParser = require('cookie-parser')
 
-app.use(cors.(corsOptions))
+app.use(cors(corsOptions))
 app.use(cookieParser())
 // Middleware: automatically parse incoming JSON request bodies into req.body.
 app.use(express.json());
