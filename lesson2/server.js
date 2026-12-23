@@ -11,6 +11,14 @@ const path = require("path");
 const PORT = process.env.PORT || 3500;
 const { logger } = require('./middleware/logger.js')
 app.use(logger)
+
+const errorHandler = require('./middleware/errorHandler.js')
+const cors = require('cors')
+const corsOptions = require('./config/corsOptions')
+const cookieParser = require('cookie-parser')
+
+app.use(cors.(corsOptions))
+app.use(cookieParser())
 // Middleware: automatically parse incoming JSON request bodies into req.body.
 app.use(express.json());
 
@@ -42,6 +50,7 @@ app.all("/{*splat}", (req, res) => {
   }
 });
 
+app.use(errorHandler)
 // Start the server and begin listening for incoming requests on PORT.
 // The callback runs once the server is up and prints a confirmation message.
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
