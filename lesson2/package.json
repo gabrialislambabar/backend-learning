@@ -1,5 +1,5 @@
 {
-  "name": "lesson1",
+  "name": "lesson2",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -12,7 +12,9 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.3.0"
+    "date-fns": "^4.4.0",
+    "express": "^5.3.0",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

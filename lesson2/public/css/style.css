@@ -1,21 +1,32 @@
+/* Load the "Share Tech Mono" font from Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap");
 
+/* Reset: remove all default margins and padding, and include borders
+   inside element widths so sizing is predictable */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Base font settings applied to the whole document */
 html {
+  /* Use the imported monospace font, falling back to any monospace font */
   font-family: "Share Tech Mono", monospace;
+  /* Large base size because the pages only show a heading or two */
   font-size: 2.5rem;
 }
 
+/* Page body styling */
 body {
+  /* Fill at least the full viewport height so the background covers the screen */
   min-height: 100vh;
+  /* Black background with light text for high contrast */
   background-color: #000;
   color: whitesmoke;
+  /* Grid + place-content centers the page content both vertically and horizontally */
   display: grid;
   place-content: center;
+  /* Small padding keeps content off the screen edges */
   padding: 1rem;
 }
