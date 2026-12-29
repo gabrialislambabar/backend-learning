@@ -3,7 +3,7 @@ const express = require("express");
 const app = express();
 const path = require("path");
 const PORT = process.env.PORT || 3500;
-const { logger } = require('./middleware/logger.js')
+const { logger, logEvents } = require('./middleware/logger.js')
 const errorHandler = require('./middleware/errorHandler.js')
 const cors = require('cors')
 const corsOptions = require('./config/corsOptions')
@@ -12,7 +12,7 @@ const connectDB = require('./config/dbConn')
 const mongoose = require('mongoose')
 
 
-console.llog(process.env.NODE_ENV)
+console.log(process.env.NODE_ENV)
 connectDB()
 
 app.use(logger)
@@ -43,7 +43,7 @@ mongoose.connection.once('open', () => {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 })
 
-mondoose.connection.on('error', err => {
+mongoose.connection.on('error', err => {
   console.log(err)
   logEvents(`${err.no}: ${err.code}\t${err.syscall}\t${err.hostname}`, 'mongoErrLog.log')
 })

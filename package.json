@@ -15,7 +15,9 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "date-fns": "^4.4.0",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "mongoose": "^9.13.7",
     "mongoose-sequence": "^6.0.1",
     "uuid": "^14.0.3"
   },
